@@ -56,7 +56,7 @@ jobs:
         run: npx cap sync android
 
       - name: Generate Android app icons
-        run: npx capacitor-assets generate --android --assetPath assets/capacitor
+        run: npx capacitor-assets generate --android --assetPath capacitor
 
       - name: Build Android APK
         run: |
