@@ -1,0 +1,606 @@
+{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+
+:root {
+--green: #064e3b;
+--green-light: #08765a;
+--gold: #d6ad55;
+--background: #f7f8f3;
+--card: #ffffff;
+--text: #24352d;
+--muted: #78857d;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: var(--background);
+color: var(--text);
+padding-bottom: 85px;
+}
+
+.header {
+background: var(--green);
+color: white;
+padding: 20px 17px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.brand-icon {
+color: var(--gold);
+font-size: 35px;
+}
+
+.brand h1 {
+font-size: 19px;
+}
+
+.brand p {
+font-size: 11px;
+margin-top: 4px;
+color: #d5e5dc;
+}
+
+.theme-btn {
+background: transparent;
+border: 1px solid #ffffff55;
+color: white;
+border-radius: 50%;
+width: 38px;
+height: 38px;
+font-size: 19px;
+}
+
+main {
+padding: 18px 15px;
+}
+
+.hero {
+background: linear-gradient(135deg, #064e3b, #08765a);
+color: white;
+text-align: center;
+padding: 30px 18px;
+border-radius: 18px;
+}
+
+.arabic-title {
+color: var(--gold);
+font-size: 30px;
+margin-bottom: 15px;
+}
+
+.hero h2 {
+font-size: 22px;
+margin-bottom: 12px;
+}
+
+.hero > p:not(.arabic-title) {
+font-size: 13px;
+line-height: 1.6;
+color: #e1eee7;
+}
+
+.hero button,
+.daily-card button {
+background: var(--gold);
+color: #173b2e;
+border: none;
+padding: 12px 22px;
+border-radius: 8px;
+font-weight: bold;
+margin-top: 20px;
+}
+
+.daily-section,
+.progress-section,
+.hadith-section {
+margin-top: 28px;
+}
+
+.section-heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 13px;
+}
+
+.section-heading h2 {
+font-size: 17px;
+}
+
+.section-heading span {
+color: var(--green-light);
+font-size: 12px;
+}
+
+.daily-card {
+background: var(--card);
+border-radius: 14px;
+padding: 20px;
+border-left: 4px solid var(--gold);
+box-shadow: 0 3px 12px #00000008;
+}
+
+.daily-label {
+font-size: 10px;
+letter-spacing: 1.5px;
+color: var(--green-light);
+font-weight: bold;
+margin-bottom: 12px;
+}
+
+.daily-card h3 {
+font-size: 17px;
+margin-bottom: 9px;
+}
+
+.daily-card p:not(.daily-label) {
+color: var(--muted);
+font-size: 13px;
+line-height: 1.6;
+}
+
+.progress-track {
+background: #dce5de;
+height: 9px;
+border-radius: 20px;
+overflow: hidden;
+}
+
+#progressBar {
+background: var(--green-light);
+width: 0%;
+height: 100%;
+border-radius: 20px;
+}
+
+.progress-note {
+color: var(--muted);
+font-size: 12px;
+margin-top: 9px;
+}
+
+.search-box {
+display: flex;
+align-items: center;
+gap: 10px;
+background: var(--card);
+border-radius: 10px;
+padding: 12px;
+margin-bottom: 15px;
+}
+
+.search-box span {
+font-size: 22px;
+color: var(--green);
+}
+
+.search-box input {
+border: none;
+outline: none;
+background: transparent;
+width: 100%;
+font-size: 14px;
+color: var(--text);
+}
+
+.hadith-list {
+display: grid;
+gap: 12px;
+}
+
+.hadith-item {
+background: var(--card);
+border-radius: 12px;
+padding: 17px;
+border: 1px solid #e7ece8;
+}
+
+.hadith-item h3 {
+font-size: 15px;
+color: var(--green);
+margin-bottom: 8px;
+}
+
+.hadith-item p {
+font-size: 12px;
+color: var(--muted);
+}
+
+.loading {
+text-align: center;
+padding: 20px;
+color: var(--muted);
+}
+
+.bottom-nav {
+position: fixed;
+bottom: 0;
+left: 0;
+width: 100%;
+background: var(--card);
+border-top: 1px solid #e5eae6;
+display: flex;
+justify-content: space-around;
+padding: 12px 0 9px;
+}
+
+.bottom-nav a {
+text-decoration: none;
+color: var(--muted);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+font-size: 19px;
+}
+
+.bottom-nav a span {
+font-size: 10px;
+}
+
+.bottom-nav a.active {
+color: var(--green-light);
+}
+
+body.dark {
+--background: #101d18;
+--card: #1b2b23;
+--text: #edf4ef;
+--muted: #a6b6aa;
+}
+
+body.dark .hadith-item {
+border-color: #34483b;
+}
+
+body.dark .progress-track {
+background: #34483b;
+}
+
+body.dark .search-box input {
+color: white;
+}
+
+
+/* ==============================
+HADITH READER
+============================== */
+
+.reader {
+margin-top: 20px;
+}
+
+.back-btn {
+background: transparent;
+border: none;
+color: var(--green-light);
+font-size: 14px;
+padding: 10px 0;
+margin-bottom: 15px;
+}
+
+.reader-header {
+margin-bottom: 20px;
+}
+
+.reader-header h2 {
+font-size: 21px;
+color: var(--green);
+margin-bottom: 8px;
+}
+
+.reader-header p {
+font-size: 12px;
+color: var(--muted);
+}
+
+.language-tabs {
+display: flex;
+gap: 8px;
+margin-bottom: 18px;
+}
+
+.language-btn {
+flex: 1;
+padding: 11px 5px;
+border: 1px solid #dce5de;
+background: var(--card);
+color: var(--text);
+border-radius: 8px;
+font-size: 12px;
+}
+
+.language-btn.active {
+background: var(--green);
+color: white;
+border-color: var(--green);
+}
+
+.reader-content {
+background: var(--card);
+padding: 22px 17px;
+border-radius: 14px;
+margin-bottom: 15px;
+line-height: 1.9;
+font-size: 16px;
+overflow-wrap: anywhere;
+}
+
+#readerText {
+line-height: 2;
+white-space: pre-wrap;
+}
+
+#readerText[dir="rtl"] {
+text-align: right;
+font-size: 25px;
+line-height: 2.2;
+font-family: serif;
+}
+
+.reference-card,
+.explanation-card,
+.lessons-card {
+background: var(--card);
+padding: 17px;
+border-radius: 12px;
+margin-top: 14px;
+box-shadow: 0 3px 12px #00000008;
+}
+
+.reference-card h3,
+.explanation-card h3,
+.lessons-card h3 {
+font-size: 15px;
+color: var(--green-light);
+margin-bottom: 10px;
+}
+
+.reference-card p,
+.explanation-card p,
+.lessons-card p {
+font-size: 13px;
+line-height: 1.8;
+color: var(--muted);
+}
+
+.bookmark-btn {
+width: 100%;
+padding: 13px;
+border: 1px solid var(--green-light);
+border-radius: 9px;
+background: transparent;
+color: var(--green-light);
+font-size: 14px;
+font-weight: bold;
+margin-top: 18px;
+}
+
+.bookmark-btn.active {
+background: var(--green);
+color: white;
+}
+
+/* PREVIOUS AND NEXT */
+
+.reader-navigation {
+display: flex;
+gap: 10px;
+margin-top: 18px;
+}
+
+.reader-navigation button {
+flex: 1;
+padding: 12px 8px;
+border: none;
+border-radius: 8px;
+background: var(--green);
+color: white;
+font-size: 13px;
+}
+
+/* HIDDEN ELEMENTS */
+
+[hidden] {
+display: none !important;
+}
+
+/* ==============================
+BOOKMARKS SECTION
+============================== */
+
+.bookmarks-section {
+margin-top: 20px;
+}
+
+.bookmarks-list {
+display: grid;
+gap: 12px;
+}
+
+.bookmarks-list .hadith-item {
+border-left: 4px solid var(--gold);
+}
+
+.empty-message {
+text-align: center;
+padding: 25px 15px;
+background: var(--card);
+border-radius: 12px;
+color: var(--muted);
+font-size: 13px;
+line-height: 1.7;
+}
+
+/* ==============================
+SETTINGS SECTION
+============================== */
+
+.settings-section {
+margin-top: 20px;
+}
+
+.settings-card {
+background: var(--card);
+padding: 18px;
+border-radius: 12px;
+margin-bottom: 14px;
+border: 1px solid #e7ece8;
+}
+
+.settings-card h3 {
+font-size: 16px;
+color: var(--green);
+margin-bottom: 12px;
+}
+
+.settings-card p {
+font-size: 13px;
+color: var(--muted);
+line-height: 1.7;
+}
+
+.settings-card label {
+display: block;
+font-size: 13px;
+margin-bottom: 10px;
+color: var(--text);
+}
+
+.settings-card select {
+width: 100%;
+padding: 12px;
+border: 1px solid #dce5de;
+border-radius: 8px;
+background: var(--background);
+color: var(--text);
+font-size: 14px;
+outline: none;
+}
+
+/* ==============================
+BOTTOM NAVIGATION
+============================== */
+
+.bottom-nav {
+z-index: 1000;
+padding-bottom: max(9px, env(safe-area-inset-bottom));
+}
+
+.bottom-nav a {
+flex: 1;
+transition: color 0.2s ease;
+}
+
+.bottom-nav a:active {
+transform: scale(0.95);
+}
+
+/* ==============================
+DARK MODE IMPROVEMENTS
+============================== */
+
+body.dark .reader-header h2,
+body.dark .settings-card h3,
+body.dark .hadith-item h3 {
+color: #8bd5b5;
+}
+
+body.dark .reference-card,
+body.dark .explanation-card,
+body.dark .lessons-card,
+body.dark .settings-card {
+border-color: #34483b;
+}
+
+body.dark .language-btn {
+border-color: #34483b;
+}
+
+body.dark .language-btn.active {
+background: var(--green-light);
+color: white;
+}
+
+body.dark .reader-navigation button {
+background: var(--green-light);
+}
+
+body.dark .bookmark-btn {
+border-color: #8bd5b5;
+color: #8bd5b5;
+}
+
+body.dark .bookmark-btn.active {
+background: var(--green-light);
+color: white;
+}
+
+body.dark .settings-card select {
+border-color: #34483b;
+background: #101d18;
+color: white;
+}
+
+body.dark .hadith-item {
+background: var(--card);
+}
+
+/* ==============================
+MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 360px) {
+.brand h1 {
+font-size: 16px;
+}
+
+.hero {
+padding: 25px 14px;
+}
+
+.hero h2 {
+font-size: 19px;
+}
+
+.reader-content {
+padding: 18px 13px;
+}
+
+.language-btn {
+font-size: 11px;
+}
+
+.reader-navigation button {
+font-size: 12px;
+}
+}
+
+@media (min-width: 700px) {
+main {
+max-width: 750px;
+margin: 0 auto;
+}
+
+.bottom-nav {
+justify-content: center;
+gap: 60px;
+}
+
+.bottom-nav a {
+flex: 0 0 auto;
+min-width: 65px;
+}
+}

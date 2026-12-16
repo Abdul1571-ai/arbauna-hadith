@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#064e3b">
+<meta name="description" content="Explore the 42 Hadith of Imam an-Nawawi in Arabic, English and Hausa, with explanations and lessons.">
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>Arba'una Hadith | Imam an-Nawawi</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<link rel="icon" type="image/png" href="assets/icons/icon-48.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<meta name="theme-color" content="#2563eb">
+
+</head><body><!-- HEADER -->
+<header class="header">
+
+    <div class="brand">
+        <span class="brand-icon">۞</span>
+
+        <div>
+            <h1>Arba'una Hadith</h1>
+            <p>Imam an-Nawawi's Collection</p>
+        </div>
+    </div>
+
+    <button
+        id="themeToggle"
+        class="theme-btn"
+        type="button"
+        aria-label="Toggle dark mode">
+        ☾
+    </button>
+
+</header>
+
+
+<main>
+
+    <!-- HOME HERO -->
+    <section class="hero">
+
+        <p class="arabic-title" lang="ar" dir="rtl">
+            الأربعون النووية
+        </p>
+
+        <h2>42 Hadith of Imam an-Nawawi</h2>
+
+        <p>
+            42 Hadith. Three Languages.
+            One Journey of Knowledge.
+        </p>
+
+        <button id="startReading" type="button">
+            Start Reading →
+        </button>
+
+    </section>
+
+
+    <!-- DAILY REMINDER -->
+    <section class="daily-section">
+
+        <div class="section-heading">
+            <h2>Daily Reminder</h2>
+            <span>Learn Every Day</span>
+        </div>
+
+        <div class="daily-card">
+
+            <p class="daily-label">
+                A DAILY REMINDER
+            </p>
+
+            <h3>Knowledge and Understanding</h3>
+
+            <p>
+                Explore the teachings of Imam an-Nawawi's
+                collection and strengthen your understanding
+                of Islam.
+            </p>
+
+            <button id="dailyButton" type="button">
+                Explore Hadith →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- READING PROGRESS -->
+    <section class="progress-section">
+
+        <div class="section-heading">
+            <h2>Your Reading Progress</h2>
+
+            <span id="progressText">0 / 42</span>
+        </div>
+
+        <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Hadith reading progress"
+            aria-valuemin="0"
+            aria-valuemax="42"
+            aria-valuenow="0">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <p class="progress-note">
+            Keep learning, one Hadith at a time.
+        </p>
+
+    </section>
+
+
+    <!-- HADITH COLLECTION -->
+    <section class="hadith-section" id="hadithSection">
+
+        <div class="section-heading">
+
+            <h2>Explore Hadith</h2>
+
+            <span>42 Narrations</span>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="search-box">
+
+            <span aria-hidden="true">⌕</span>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search Hadith..."
+                aria-label="Search Hadith">
+
+        </div>
+
+
+        <!-- HADITH LIST -->
+        <div
+            id="hadithList"
+            class="hadith-list"
+            aria-live="polite">
+
+        </div>
+
+
+        <!-- HADITH READER -->
+        <div id="hadithReader" class="reader" hidden>
+
+            <button
+                id="backToList"
+                class="back-btn"
+                type="button">
+
+                ← Back to Hadith
+
+            </button>
+
+
+            <div class="reader-header">
+
+                <span id="readerNumber">
+                    HADITH 1
+                </span>
+
+                <h2 id="readerTitle">
+                    Hadith Details
+                </h2>
+
+            </div>
+
+
+            <!-- LANGUAGE SELECTION -->
+            <div class="language-tabs" role="group" aria-label="Select language">
+
+                <button
+                    class="language-btn active"
+                    data-language="arabic"
+                    type="button">
+
+                    العربية
+
+                </button>
+
+                <button
+                    class="language-btn"
+                    data-language="english"
+                    type="button">
+
+                    English
+
+                </button>
+
+                <button
+                    class="language-btn"
+                    data-language="hausa"
+                    type="button">
+
+                    Hausa
+
+                </button>
+
+            </div>
+
+
+            <!-- HADITH TEXT -->
+            <div class="reader-content">
+
+                <p
+                    id="readerText"
+                    lang="en"
+                    dir="auto">
+
+                    Select a Hadith to begin reading.
+
+                </p>
+
+            </div>
+
+
+            <!-- HADITH REFERENCE -->
+            <div class="reference-card">
+
+                <h3>Reference</h3>
+
+                <p id="readerReference">
+                    Source information will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- EXPLANATION -->
+            <div class="explanation-card">
+
+                <h3>Explanation</h3>
+
+                <p id="readerExplanation">
+                    The explanation of this Hadith will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- LESSONS -->
+            <div class="lessons-card">
+
+                <h3>Lessons and Benefits</h3>
+
+                <ul id="readerLessons">
+
+                    <li>Lessons will appear here.</li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- BOOKMARK -->
+            <button
+                id="bookmarkButton"
+                class="bookmark-btn"
+                type="button">
+
+                ♡ Add to Bookmarks
+
+            </button>
+
+
+            <!-- READING NAVIGATION -->
+            <div class="reader-navigation">
+
+                <button id="previousHadith" type="button">
+                    ← Previous
+                </button>
+
+                <button id="nextHadith" type="button">
+                    Next →
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOOKMARKS SECTION -->
+    <section id="bookmarksSection" class="bookmarks-section" hidden>
+
+        <div class="section-heading">
+            <h2>Saved Hadith</h2>
+            <span>Your Favourites</span>
+        </div>
+
+        <div id="bookmarksList" class="hadith-list">
+
+        </div>
+
+    </section>
+
+
+    <!-- SETTINGS SECTION -->
+    <section id="settingsSection" class="settings-section" hidden>
+
+        <div class="section-heading">
+            <h2>Settings</h2>
+            <span>Personalise Your Reading</span>
+        </div>
+
+        <div class="settings-card">
+
+            <h3>Reading Preferences</h3>
+
+            <label for="fontSize">
+                Arabic and text size
+            </label>
+
+            <select id="fontSize">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+                <option value="extra-large">Extra Large</option>
+            </select>
+
+        </div>
+
+        <div class="settings-card">
+
+            <h3>About the App</h3>
+
+            <p>
+                Arba'una Hadith is an offline reading application
+                dedicated to the collection of Imam an-Nawawi.
+            </p>
+
+            <p>
+                Version 1.0.0
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav" aria-label="Main navigation">
+
+    <a href="#" id="homeNav" class="active">
+        ⌂
+        <span>Home</span>
+    </a>
+
+    <a href="#hadithSection" id="hadithNav">
+        ▤
+        <span>Hadith</span>
+    </a>
+
+    <a href="#bookmarksSection" id="bookmarkNav">
+        ♡
+        <span>Saved</span>
+    </a>
+
+    <a href="#settingsSection" id="settingsNav">
+        ⚙
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
