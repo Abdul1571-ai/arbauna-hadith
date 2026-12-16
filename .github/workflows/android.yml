@@ -55,6 +55,12 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
 
+      - name: Generate Android app icons
+        run: |
+          mkdir -p assets
+          cp assets/icons/icon-512.png assets/icon-only.png
+          npx --yes @capacitor/assets generate --android
+
       - name: Build Android APK
         run: |
           cd android
