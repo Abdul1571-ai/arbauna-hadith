@@ -50,16 +50,13 @@ jobs:
         run: |
           sed -i 's/compileSdkVersion = 37/compileSdkVersion = 36/' android/variables.gradle
           sed -i 's/targetSdkVersion = 37/targetSdkVersion = 36/' android/variables.gradle
-          sed -i "s/androidxCoreVersion = '1\\.19\\.1'/androidxCoreVersion = '1.16.0'/g" android/variables.gradle
+          sed -i "s/androidxCoreVersion = '1\.19\.1'/androidxCoreVersion = '1.16.0'/g" android/variables.gradle
 
       - name: Sync Android project
         run: npx cap sync android
 
       - name: Generate Android app icons
-        run: |
-          mkdir -p assets
-          cp assets/icons/icon-512.png assets/icon-only.png
-          npx --yes @capacitor/assets generate --android
+        run: npx capacitor-assets generate --android --assetPath assets/capacitor
 
       - name: Build Android APK
         run: |
